@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --color-ocean-50: #eefbfc;
+  --color-ocean-100: #d3f3f6;
+  --color-ocean-200: #a9e6ed;
+  --color-ocean-300: #71d2de;
+  --color-ocean-400: #35b3c4;
+  --color-ocean-500: #1997a9;
+  --color-ocean-600: #12798e;
+  --color-ocean-700: #146174;
+  --color-ocean-800: #174f5f;
+  --color-ocean-900: #174251;
+  --color-coral-50: #fff1ee;
+  --color-coral-100: #ffe1d9;
+  --color-coral-200: #ffc4b3;
+  --color-coral-300: #ff9d82;
+  --color-coral-400: #fb7052;
+  --color-coral-500: #f14a2c;
+  --color-coral-600: #de311a;
+  --color-coral-700: #b92416;
+  --color-coral-800: #982117;
+  --color-coral-900: #7e2018;
+  --color-amber-warn: #f59e0b;
+
+  --background: #f8fafc;
+  --foreground: #172230;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ocean-50: var(--color-ocean-50);
+  --color-ocean-100: var(--color-ocean-100);
+  --color-ocean-200: var(--color-ocean-200);
+  --color-ocean-300: var(--color-ocean-300);
+  --color-ocean-400: var(--color-ocean-400);
+  --color-ocean-500: var(--color-ocean-500);
+  --color-ocean-600: var(--color-ocean-600);
+  --color-ocean-700: var(--color-ocean-700);
+  --color-ocean-800: var(--color-ocean-800);
+  --color-ocean-900: var(--color-ocean-900);
+  --color-coral-50: var(--color-coral-50);
+  --color-coral-100: var(--color-coral-100);
+  --color-coral-200: var(--color-coral-200);
+  --color-coral-300: var(--color-coral-300);
+  --color-coral-400: var(--color-coral-400);
+  --color-coral-500: var(--color-coral-500);
+  --color-coral-600: var(--color-coral-600);
+  --color-coral-700: var(--color-coral-700);
+  --color-coral-800: var(--color-coral-800);
+  --color-coral-900: var(--color-coral-900);
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

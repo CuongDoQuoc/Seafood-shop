@@ -1,0 +1,179 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Gender {
+  NAM
+  NU
+  KHAC
+}
+
+enum EmployeeRole {
+  ADMIN
+  STAFF
+}
+
+enum DiscountType {
+  PERCENT
+  AMOUNT
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  DELIVERING
+  COMPLETED
+  CANCELLED
+}
+
+model Category {
+  id       String     @id @default(cuid())
+  name     String
+  slug     String     @unique
+  parentId String?
+  parent   Category?  @relation("CategoryToCategory", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryToCategory")
+  products Product[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([parentId])
+}
+
+model Product {
+  id                String   @id @default(cuid())
+  name              String
+  slug              String   @unique
+  description       String   @default("")
+  price             Int
+  discountPercent   Int      @default(0)
+  unit              String
+  stock             Int      @default(0)
+  lowStockThreshold Int      @default(5)
+  categoryId        String
+  category          Category @relation(fields: [categoryId], references: [id])
+  images             String[]
+
+  orderItems    OrderItem[]
+  notifications Notification[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([categoryId])
+}
+
+model Customer {
+  id            String   @id @default(cuid())
+  phone         String   @unique
+  name          String?
+  address       String?
+  loyaltyPoints Int      @default(0)
+  orders        Order[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Employee {
+  id             String       @id @default(cuid())
+  employeeCode   String       @unique
+  name           String
+  phone          String       @unique
+  address        String?
+  dob            DateTime?
+  gender         Gender?
+  username       String       @unique
+  passwordHash   String
+  role           EmployeeRole @default(STAFF)
+  orders         Order[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model DiscountCode {
+  id         String       @id @default(cuid())
+  code       String       @unique
+  type       DiscountType
+  value      Int
+  maxUses    Int?
+  usedCount  Int          @default(0)
+  active     Boolean      @default(true)
+  expiresAt  DateTime?
+  orders     Order[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Order {
+  id             String        @id @default(cuid())
+  code           String        @unique
+  customerId     String
+  customer       Customer      @relation(fields: [customerId], references: [id])
+  employeeId     String?
+  employee       Employee?     @relation(fields: [employeeId], references: [id])
+  discountCodeId String?
+  discountCode   DiscountCode? @relation(fields: [discountCodeId], references: [id])
+  items          OrderItem[]
+
+  subtotal       Int
+  discountAmount Int         @default(0)
+  pointsUsed     Int         @default(0)
+  total          Int
+  status         OrderStatus @default(PENDING)
+  note           String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([customerId])
+  @@index([employeeId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  name      String
+  price     Int
+  quantity  Int
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  type      String
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([read])
+  @@index([productId])
+}
+
+model Otp {
+  id        String   @id @default(cuid())
+  phone     String
+  code      String
+  expiresAt DateTime
+  consumed  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([phone])
+}
