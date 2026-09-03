@@ -60,6 +60,7 @@ interface ProductSeed {
   lowStockThreshold: number;
   keyword: string;
   description: string;
+  images?: [string, string];
 }
 
 async function main() {
@@ -141,11 +142,83 @@ async function main() {
     { name: 'Muc mai kho', categorySlug: 'muc-kho', price: 620000, discountPercent: 0, unit: 'kg', stock: 2, lowStockThreshold: 5, keyword: 'driedsquid', description: 'Muc mai kho loai dac biet, thit day, nuong thom lung.' },
   ];
 
+  // Extra products - one new item per leaf category, with real (hand-verified) photo URLs
+  // sourced from Wikimedia Commons instead of the loremflickr placeholder helper.
+  const extraProductSeeds: ProductSeed[] = [
+    { name: 'Tom su size 20-30 con/kg', categorySlug: 'tom-su', price: 300000, discountPercent: 5, unit: 'kg', stock: 35, lowStockThreshold: 10, keyword: 'shrimp', description: 'Tom su tuoi song size 20-30 con moi kg, vo cung chac thit.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Penaeus_monodon.jpg/960px-Penaeus_monodon.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/CSIRO_ScienceImage_2992_The_Giant_Tiger_Prawn.jpg/960px-CSIRO_ScienceImage_2992_The_Giant_Tiger_Prawn.jpg',
+    ] },
+    { name: 'Tom the size 30-40 con/kg', categorySlug: 'tom-the', price: 195000, discountPercent: 0, unit: 'kg', stock: 45, lowStockThreshold: 12, keyword: 'shrimp', description: 'Tom the tuoi size 30-40 con moi kg, thich hop rang muoi hoac hap.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/White_prawn_%28Litopenaeus_vannamei%29.jpg/960px-White_prawn_%28Litopenaeus_vannamei%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Shrimps_in_supermarket.jpg/960px-Shrimps_in_supermarket.jpg',
+    ] },
+    { name: 'Tom hum xanh Uc', categorySlug: 'tom-hum', price: 1450000, discountPercent: 10, unit: 'kg', stock: 3, lowStockThreshold: 3, keyword: 'lobster', description: 'Tom hum xanh Uc nhap khau, thit ngot chac, size lon.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Live_lobster_173.jpg/960px-Live_lobster_173.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Homards.jpg/960px-Homards.jpg',
+    ] },
+    { name: 'Cua thit loai 1', categorySlug: 'cua-bien', price: 480000, discountPercent: 0, unit: 'kg', stock: 18, lowStockThreshold: 6, keyword: 'crab', description: 'Cua bien loai 1 chac thit, con song khoe manh.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Scylla_serrata.jpg/960px-Scylla_serrata.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Live_Mud_Crabs.jpg/960px-Live_Mud_Crabs.jpg',
+    ] },
+    { name: 'Ghe gach', categorySlug: 'ghe', price: 310000, discountPercent: 5, unit: 'kg', stock: 20, lowStockThreshold: 8, keyword: 'crab', description: 'Ghe gach beo, nhieu gach son, thich hop nau lau hoac hap.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Blue_swimmer_crab_%28Portunus_pelagicus%29_%2832853604361%29.jpg/960px-Blue_swimmer_crab_%28Portunus_pelagicus%29_%2832853604361%29.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Blue_Swimmer_Crab_NSW.jpg/960px-Blue_Swimmer_Crab_NSW.jpg',
+    ] },
+    { name: 'Ca hoi cat khuc', categorySlug: 'ca-hoi', price: 350000, discountPercent: 10, unit: 'kg', stock: 22, lowStockThreshold: 6, keyword: 'salmon', description: 'Ca hoi cat khuc san, tien loi nau sup hoac ap chao.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Atlantic_Salmon.jpg/960px-Atlantic_Salmon.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Laksefilet.jpg/960px-Laksefilet.jpg',
+    ] },
+    { name: 'Ca thu nguyen con', categorySlug: 'ca-thu', price: 195000, discountPercent: 0, unit: 'kg', stock: 30, lowStockThreshold: 10, keyword: 'mackerel', description: 'Ca thu nguyen con tuoi, thit chac, giau dinh duong.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Scomber_scombrus.jpg/960px-Scomber_scombrus.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Scomber_%2815644527732%29.jpg/960px-Scomber_%2815644527732%29.jpg',
+    ] },
+    { name: 'Ca basa nguyen con', categorySlug: 'ca-basa', price: 75000, discountPercent: 0, unit: 'kg', stock: 50, lowStockThreshold: 15, keyword: 'fish', description: 'Ca basa nguyen con tuoi, gia binh dan, de che bien.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/6/68/Pangasius.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Pangasius_Filet.jpg/960px-Pangasius_Filet.jpg',
+    ] },
+    { name: 'Muc nang tuoi', categorySlug: 'muc-tuoi', price: 230000, discountPercent: 8, unit: 'kg', stock: 20, lowStockThreshold: 8, keyword: 'squid', description: 'Muc nang tuoi song, than day, hop xao hoac hap gung.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Frozen_fresh_squid.jpg/960px-Frozen_fresh_squid.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Girl_with_squids_in_Nosy_Komba.jpg/960px-Girl_with_squids_in_Nosy_Komba.jpg',
+    ] },
+    { name: 'Bach tuoc baby', categorySlug: 'bach-tuoc', price: 260000, discountPercent: 0, unit: 'kg', stock: 15, lowStockThreshold: 6, keyword: 'octopus', description: 'Bach tuoc baby tuoi song, thit gion ngot, hop nuong sa te.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Octopuses_in_Tsukiji.JPG/960px-Octopuses_in_Tsukiji.JPG',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Octopus_at_the_Rialto_fish_market_%286295246264%29.jpg/960px-Octopus_at_the_Rialto_fish_market_%286295246264%29.jpg',
+    ] },
+    { name: 'Ngheu lua tuoi', categorySlug: 'ngheu', price: 60000, discountPercent: 0, unit: 'kg', stock: 70, lowStockThreshold: 20, keyword: 'clams', description: 'Ngheu lua tuoi song, ngot nuoc, phu hop nau canh chua.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Meretrix_lyrata_01.jpg/960px-Meretrix_lyrata_01.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Meretrix_lyrata_Saigon.JPG/960px-Meretrix_lyrata_Saigon.JPG',
+    ] },
+    { name: 'So diep vo tuoi', categorySlug: 'so-diep', price: 300000, discountPercent: 0, unit: 'kg', stock: 16, lowStockThreshold: 6, keyword: 'scallop', description: 'So diep vo tuoi size trung, thit ngot, hop nuong pho mai.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Cooking_a_scallop_-_Flickr_-_odako1.jpg/960px-Cooking_a_scallop_-_Flickr_-_odako1.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Scallops_for_Me_%281576696669%29.jpg/960px-Scallops_for_Me_%281576696669%29.jpg',
+    ] },
+    { name: 'Oc huong loai lon', categorySlug: 'oc-huong', price: 380000, discountPercent: 5, unit: 'kg', stock: 20, lowStockThreshold: 8, keyword: 'seashell', description: 'Oc huong loai lon, thit gion ngot, thom dac trung bien.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Babylonia_areolata_01.JPG/960px-Babylonia_areolata_01.JPG',
+      'https://upload.wikimedia.org/wikipedia/commons/e/e4/Babyloniaareolata.jpg',
+    ] },
+    { name: 'Ca chi vang kho', categorySlug: 'ca-kho', price: 220000, discountPercent: 0, unit: 'hop', stock: 30, lowStockThreshold: 10, keyword: 'driedfish', description: 'Ca chi vang kho mot nang, thom ngon, an kem com trang.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Dried_fish_1.jpg/960px-Dried_fish_1.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Dried_fish_at_a_Philippine_market.jpg/960px-Dried_fish_at_a_Philippine_market.jpg',
+    ] },
+    { name: 'Muc kho loai 2', categorySlug: 'muc-kho', price: 420000, discountPercent: 10, unit: 'kg', stock: 14, lowStockThreshold: 6, keyword: 'driedsquid', description: 'Muc kho loai 2, con vua, gia hop ly cho gia dinh.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Dried_squid.jpg/960px-Dried_squid.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Dried_squid_2.jpg/960px-Dried_squid_2.jpg',
+    ] },
+    { name: 'Tom kho loai 2', categorySlug: 'tom-kho', price: 350000, discountPercent: 0, unit: 'kg', stock: 20, lowStockThreshold: 8, keyword: 'driedshrimp', description: 'Tom kho loai 2, vi ngot tu nhien, thich hop nau canh hoac rang.', images: [
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Dried_shrimp_Indonesia_udang_kering.JPG/960px-Dried_shrimp_Indonesia_udang_kering.JPG',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Dried_river_shrimp.JPG/960px-Dried_river_shrimp.JPG',
+    ] },
+  ];
+
+  const allProductSeeds: ProductSeed[] = [...productSeeds, ...extraProductSeeds];
+
   const productIdByName: Record<string, string> = {};
 
-  for (let i = 0; i < productSeeds.length; i++) {
-    const p = productSeeds[i];
+  for (let i = 0; i < allProductSeeds.length; i++) {
+    const p = allProductSeeds[i];
     const slug = slugify(p.name);
+    const images = p.images ?? [img(p.keyword, i + 1), img(p.keyword, i + 101)];
     const product = await prisma.product.upsert({
       where: { slug },
       update: {
@@ -156,7 +229,7 @@ async function main() {
         lowStockThreshold: p.lowStockThreshold,
         categoryId: categoryBySlug[p.categorySlug],
         description: p.description,
-        images: [img(p.keyword, i + 1), img(p.keyword, i + 101)],
+        images,
       },
       create: {
         name: p.name,
@@ -168,7 +241,7 @@ async function main() {
         stock: p.stock,
         lowStockThreshold: p.lowStockThreshold,
         categoryId: categoryBySlug[p.categorySlug],
-        images: [img(p.keyword, i + 1), img(p.keyword, i + 101)],
+        images,
       },
     });
     productIdByName[p.name] = product.id;
