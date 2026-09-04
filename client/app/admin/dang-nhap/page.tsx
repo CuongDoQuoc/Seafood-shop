@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -51,7 +52,13 @@ export default function AdminLoginPage() {
   });
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-ocean-800 to-ocean-600 px-4">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-gradient-to-br from-ocean-800 to-ocean-600 px-4">
+      <Link
+        href="/"
+        className="flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-medium text-white backdrop-blur transition hover:bg-white/20"
+      >
+        ← Về trang chủ
+      </Link>
       <Card className="w-full max-w-sm shadow-xl" styles={{ body: { padding: 32 } }}>
         <div className="mb-6 text-center">
           <Typography.Title level={3} style={{ marginBottom: 0, color: "#146174" }}>

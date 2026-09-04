@@ -14,6 +14,7 @@ export async function fetchCategoriesFlat(): Promise<Category[]> {
 export interface CategoryInput {
   name: string;
   parentId?: string | null;
+  image?: string | null;
 }
 
 export async function createCategory(token: string, input: CategoryInput): Promise<Category> {

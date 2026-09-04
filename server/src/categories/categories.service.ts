@@ -89,7 +89,7 @@ export class CategoriesService {
     }
     const slug = await this.generateUniqueSlug(dto.name);
     return this.prisma.category.create({
-      data: { name: dto.name, slug, parentId: dto.parentId || null },
+      data: { name: dto.name, slug, parentId: dto.parentId || null, image: dto.image || null },
     });
   }
 
@@ -114,6 +114,9 @@ export class CategoriesService {
     }
     if (dto.parentId !== undefined) {
       data.parentId = dto.parentId || null;
+    }
+    if (dto.image !== undefined) {
+      data.image = dto.image || null;
     }
 
     return this.prisma.category.update({ where: { id }, data });

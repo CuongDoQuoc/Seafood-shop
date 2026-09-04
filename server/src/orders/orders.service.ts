@@ -294,7 +294,7 @@ export class OrdersService {
       .join('\n');
 
     const text = [
-      `Xac nhan don hang ${order.code} - Hai San Ba Chai`,
+      `Xac nhan don hang ${order.code} - Hai San Nha Gau`,
       `Khach hang: ${order.customer.name || order.customer.phone}`,
       itemsText,
       `Tong cong: ${order.total.toLocaleString('vi-VN')}d`,

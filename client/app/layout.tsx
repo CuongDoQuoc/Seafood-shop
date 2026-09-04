@@ -3,12 +3,12 @@ import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { Toaster } from "react-hot-toast";
 import QueryProvider from "@/components/providers/QueryProvider";
 import AntdConfigProvider from "@/components/providers/AntdConfigProvider";
+import { SHOP_NAME, SHOP_SLOGAN } from "@/lib/utils";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Hải Sản Ba Chài - Hải sản tươi sống giao tận nơi",
-  description:
-    "Hải Sản Ba Chài - chuyên cung cấp hải sản tươi sống, giao hàng nhanh chóng, giá cả hợp lý.",
+  title: `${SHOP_NAME} - ${SHOP_SLOGAN}`,
+  description: `${SHOP_SLOGAN}. Chuyên cung cấp hải sản tươi sống, giao hàng nhanh chóng, giá cả hợp lý.`,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -17,6 +17,7 @@ import type { Category } from "@/lib/types";
 const categorySchema = z.object({
   name: z.string().trim().min(1, "Vui lòng nhập tên danh mục"),
   parentId: z.string().optional(),
+  image: z.string().trim().optional(),
 });
 
 type CategoryForm = z.infer<typeof categorySchema>;
@@ -37,22 +38,26 @@ export default function AdminCategoriesPage() {
     formState: { errors },
   } = useForm<CategoryForm>({
     resolver: zodResolver(categorySchema),
-    defaultValues: { name: "", parentId: "" },
+    defaultValues: { name: "", parentId: "", image: "" },
   });
 
   useEffect(() => {
     if (modalOpen) {
       reset(
         editing
-          ? { name: editing.name, parentId: editing.parentId ?? "" }
-          : { name: "", parentId: "" }
+          ? { name: editing.name, parentId: editing.parentId ?? "", image: editing.image ?? "" }
+          : { name: "", parentId: "", image: "" }
       );
     }
   }, [modalOpen, editing, reset]);
 
   const saveMutation = useMutation({
     mutationFn: (values: CategoryForm) => {
-      const input: CategoryInput = { name: values.name, parentId: values.parentId || null };
+      const input: CategoryInput = {
+        name: values.name,
+        parentId: values.parentId || null,
+        image: values.image || null,
+      };
       return editing
         ? updateCategory(token as string, editing.id, input)
         : createCategory(token as string, input);
@@ -75,6 +80,20 @@ export default function AdminCategoriesPage() {
   });
 
   const columns: ColumnsType<Category> = [
+    {
+      title: "Ảnh",
+      dataIndex: "image",
+      width: 64,
+      render: (image: string | null) =>
+        image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={image} alt="" className="h-10 w-10 rounded-lg object-cover" />
+        ) : (
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-lg">
+            🦐
+          </span>
+        ),
+    },
     { title: "Tên danh mục", dataIndex: "name" },
     { title: "Đường dẫn", dataIndex: "slug" },
     {
@@ -152,6 +171,15 @@ export default function AdminCategoriesPage() {
                     ?.filter((c) => c.id !== editing?.id)
                     .map((c) => ({ label: c.name, value: c.id }))}
                 />
+              )}
+            />
+          </Form.Item>
+          <Form.Item label="Ảnh danh mục (URL)">
+            <Controller
+              name="image"
+              control={control}
+              render={({ field }) => (
+                <Input {...field} placeholder="https://loremflickr.com/640/480/shrimp?lock=1" />
               )}
             />
           </Form.Item>

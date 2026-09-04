@@ -16,6 +16,7 @@ import {
   UserOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
+  HomeOutlined,
 } from "@ant-design/icons";
 import { useQuery } from "@tanstack/react-query";
 import { fetchNotifications } from "@/lib/api/notifications";
@@ -151,13 +152,22 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             borderBottom: "1px solid #e5e7eb",
           }}
         >
-          <button
-            onClick={() => setCollapsed((c) => !c)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-lg text-slate-600 hover:bg-slate-100"
-            aria-label="Thu gọn menu"
-          >
-            {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setCollapsed((c) => !c)}
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-lg text-slate-600 hover:bg-slate-100"
+              aria-label="Thu gọn menu"
+            >
+              {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+            </button>
+            <Link
+              href="/"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-ocean-200 hover:bg-ocean-50 hover:text-ocean-700"
+            >
+              <HomeOutlined />
+              <span className="hidden sm:inline">Về trang chủ</span>
+            </Link>
+          </div>
           <div className="flex items-center gap-4">
             <Link href="/admin/canh-bao">
               <Badge count={unread?.length ?? 0} size="small" offset={[-2, 2]}>

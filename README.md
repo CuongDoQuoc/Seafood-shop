@@ -1,4 +1,4 @@
-# Hải Sản Ba Chài — Website bán hải sản
+# Hải Sản Nhà Gấu — Website bán hải sản ("Mang vị biển về nhà")
 
 Ứng dụng thương mại điện tử bán hải sản: khách hàng xem danh mục/mặt hàng, đặt hàng
 qua giỏ hàng (yêu cầu đăng nhập OTP số điện thoại), áp mã giảm giá + điểm tích lũy;

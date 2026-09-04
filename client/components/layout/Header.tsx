@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ShoppingCartIcon, UserIcon, PhoneIcon, EnvelopeIcon, Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useCartStore } from "@/store/cartStore";
 import { useCustomerAuthStore } from "@/store/customerAuthStore";
-import { SHOP_EMAIL, SHOP_NAME, SHOP_PHONE, SHOP_PHONE_HREF } from "@/lib/utils";
+import { SHOP_EMAIL, SHOP_NAME, SHOP_PHONE, SHOP_PHONE_HREF, SHOP_SLOGAN } from "@/lib/utils";
 
 export default function Header() {
   const totalItems = useCartStore((s) => s.items.reduce((sum, i) => sum + i.quantity, 0));
@@ -40,23 +40,35 @@ export default function Header() {
       </div>
 
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ocean-600 text-lg font-bold text-white">
-            🐟
+        <Link href="/" className="flex items-center gap-2.5">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-honey-400 to-honey-600 text-xl shadow-md shadow-honey-500/30 ring-2 ring-white">
+            🐻
           </span>
-          <span className="text-lg font-bold text-ocean-800">{SHOP_NAME}</span>
+          <span className="flex flex-col leading-tight">
+            <span className="text-lg font-extrabold text-ocean-800">{SHOP_NAME}</span>
+            <span className="hidden text-[11px] font-semibold uppercase tracking-wide text-honey-600 sm:block">
+              {SHOP_SLOGAN.split("–").pop()?.trim()}
+            </span>
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-slate-700 md:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`hover:text-ocean-600 ${pathname === link.href ? "text-ocean-600" : ""}`}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-50 p-1 md:flex">
+          {navLinks.map((link) => {
+            const active = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+                  active
+                    ? "bg-ocean-600 text-white shadow-sm shadow-ocean-900/20"
+                    : "text-slate-600 hover:bg-white hover:text-ocean-700"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-3">

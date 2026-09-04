@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCategoriesFlat } from "@/hooks/useCategories";
@@ -45,7 +46,25 @@ export default function CategoryPage() {
         <p className="text-sm text-slate-400">Không tìm thấy danh mục này.</p>
       ) : (
         <>
-          <h1 className="mb-4 text-2xl font-bold text-slate-800">{current.name}</h1>
+          {current.image ? (
+            <div className="relative mb-5 h-36 w-full overflow-hidden rounded-2xl sm:h-52">
+              <Image
+                src={current.image}
+                alt={current.name}
+                fill
+                sizes="100vw"
+                priority
+                className="object-cover"
+              />
+              <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-black/10 to-transparent p-4 sm:p-6">
+                <h1 className="text-2xl font-extrabold text-white drop-shadow sm:text-3xl">
+                  {current.name}
+                </h1>
+              </div>
+            </div>
+          ) : (
+            <h1 className="mb-4 text-2xl font-bold text-slate-800">{current.name}</h1>
+          )}
 
           {children.length > 0 && (
             <div className="mb-6 flex flex-wrap gap-2">

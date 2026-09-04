@@ -43,7 +43,7 @@ export class MailerService {
 
     try {
       const info = await this.transporter.sendMail({
-        from: `"Hai San Ba Chai" <${this.config.get<string>('SMTP_USER')}>`,
+        from: `"Hai San Nha Gau" <${this.config.get<string>('SMTP_USER')}>`,
         ...options,
       });
       this.logger.log(`Email sent: ${info.messageId}`);

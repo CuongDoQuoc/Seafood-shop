@@ -56,7 +56,7 @@ export class MailProcessor extends WorkerHost {
 
     await this.mailerService.sendMail({
       to: shopEmail,
-      subject: `[Hai San Ba Chai] Don hang moi ${data.orderCode}`,
+      subject: `[Hai San Nha Gau] Don hang moi ${data.orderCode}`,
       text,
     });
   }

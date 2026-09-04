@@ -35,6 +35,7 @@ model Category {
   id       String     @id @default(cuid())
   name     String
   slug     String     @unique
+  image    String?
   parentId String?
   parent   Category?  @relation("CategoryToCategory", fields: [parentId], references: [id], onDelete: SetNull)
   children Category[] @relation("CategoryToCategory")

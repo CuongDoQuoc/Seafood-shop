@@ -41,12 +41,12 @@ function orderCode(date: Date, seq: number): string {
   return `DH-${y}${m}${d}-${String(seq).padStart(3, '0')}`;
 }
 
-async function upsertCategory(name: string, parentId: string | null) {
+async function upsertCategory(name: string, parentId: string | null, image?: string) {
   const slug = slugify(name);
   return prisma.category.upsert({
     where: { slug },
-    update: { name, parentId },
-    create: { name, slug, parentId },
+    update: { name, parentId, image },
+    create: { name, slug, parentId, image },
   });
 }
 
@@ -66,33 +66,33 @@ interface ProductSeed {
 async function main() {
   console.log('Seeding categories...');
 
-  const tom = await upsertCategory('Tom', null);
-  const tomSu = await upsertCategory('Tom su', tom.id);
-  const tomThe = await upsertCategory('Tom the', tom.id);
-  const tomHum = await upsertCategory('Tom hum', tom.id);
+  const tom = await upsertCategory('Tom', null, img('shrimp', 901));
+  const tomSu = await upsertCategory('Tom su', tom.id, img('shrimp', 902));
+  const tomThe = await upsertCategory('Tom the', tom.id, img('shrimp', 903));
+  const tomHum = await upsertCategory('Tom hum', tom.id, img('lobster', 904));
 
-  const cuaGhe = await upsertCategory('Cua - Ghe', null);
-  const cuaBien = await upsertCategory('Cua bien', cuaGhe.id);
-  const ghe = await upsertCategory('Ghe', cuaGhe.id);
+  const cuaGhe = await upsertCategory('Cua - Ghe', null, img('crab', 905));
+  const cuaBien = await upsertCategory('Cua bien', cuaGhe.id, img('crab', 906));
+  const ghe = await upsertCategory('Ghe', cuaGhe.id, img('crab', 907));
 
-  const caBien = await upsertCategory('Ca bien', null);
-  const caHoi = await upsertCategory('Ca hoi', caBien.id);
-  const caThu = await upsertCategory('Ca thu', caBien.id);
-  const caBasa = await upsertCategory('Ca basa', caBien.id);
+  const caBien = await upsertCategory('Ca bien', null, img('fish', 908));
+  const caHoi = await upsertCategory('Ca hoi', caBien.id, img('salmon', 909));
+  const caThu = await upsertCategory('Ca thu', caBien.id, img('mackerel', 910));
+  const caBasa = await upsertCategory('Ca basa', caBien.id, img('fish', 911));
 
-  const mucBachTuoc = await upsertCategory('Muc - Bach tuoc', null);
-  const mucTuoi = await upsertCategory('Muc tuoi', mucBachTuoc.id);
-  const bachTuoc = await upsertCategory('Bach tuoc', mucBachTuoc.id);
+  const mucBachTuoc = await upsertCategory('Muc - Bach tuoc', null, img('squid', 912));
+  const mucTuoi = await upsertCategory('Muc tuoi', mucBachTuoc.id, img('squid', 913));
+  const bachTuoc = await upsertCategory('Bach tuoc', mucBachTuoc.id, img('octopus', 914));
 
-  const ngheuSoOc = await upsertCategory('Ngheu - So - Oc', null);
-  const ngheu = await upsertCategory('Ngheu', ngheuSoOc.id);
-  const soDiep = await upsertCategory('So diep', ngheuSoOc.id);
-  const ocHuong = await upsertCategory('Oc huong', ngheuSoOc.id);
+  const ngheuSoOc = await upsertCategory('Ngheu - So - Oc', null, img('seashell', 915));
+  const ngheu = await upsertCategory('Ngheu', ngheuSoOc.id, img('clams', 916));
+  const soDiep = await upsertCategory('So diep', ngheuSoOc.id, img('scallop', 917));
+  const ocHuong = await upsertCategory('Oc huong', ngheuSoOc.id, img('seashell', 918));
 
-  const haiSanKho = await upsertCategory('Hai san kho', null);
-  const caKho = await upsertCategory('Ca kho', haiSanKho.id);
-  const mucKho = await upsertCategory('Muc kho', haiSanKho.id);
-  const tomKho = await upsertCategory('Tom kho', haiSanKho.id);
+  const haiSanKho = await upsertCategory('Hai san kho', null, img('driedfish', 919));
+  const caKho = await upsertCategory('Ca kho', haiSanKho.id, img('driedfish', 920));
+  const mucKho = await upsertCategory('Muc kho', haiSanKho.id, img('driedsquid', 921));
+  const tomKho = await upsertCategory('Tom kho', haiSanKho.id, img('driedshrimp', 922));
 
   const categoryBySlug: Record<string, string> = {
     'tom-su': tomSu.id,
@@ -259,7 +259,7 @@ async function main() {
       employeeCode: 'NV000',
       name: 'Quan tri vien',
       phone: '0900000000',
-      address: 'Hai San Ba Chai HQ',
+      address: 'Hai San Nha Gau HQ',
       dob: new Date('1990-01-01'),
       gender: Gender.KHAC,
       username: 'admin',

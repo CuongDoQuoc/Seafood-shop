@@ -26,7 +26,9 @@ export function formatDateTime(value: string | Date): string {
   }).format(d);
 }
 
-export const SHOP_PHONE = "0909 123 456";
-export const SHOP_PHONE_HREF = "tel:0909123456";
+export const SHOP_PHONE = "0816 201 706";
+export const SHOP_PHONE_HREF = "tel:0816201706";
 export const SHOP_EMAIL = "doquoccuongcnttbk2004c@gmail.com";
-export const SHOP_NAME = "Hải Sản Ba Chài";
+export const SHOP_NAME = "Hải Sản Nhà Gấu";
+export const SHOP_SLOGAN = "Hải sản Nhà Gấu – Mang vị biển về nhà";
+export const SHOP_ADDRESS = "Số 9, Nguyễn Hữu Thọ, xã Nhà Bè, TP. Hồ Chí Minh";

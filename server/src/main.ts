@@ -30,9 +30,9 @@ async function bootstrap() {
   );
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('Hai San Ba Chai API')
+    .setTitle('Hai San Nha Gau API')
     .setDescription(
-      'REST API for the Hai San Ba Chai seafood shop (customer storefront + admin/staff back office).',
+      'REST API for the Hai San Nha Gau seafood shop (customer storefront + admin/staff back office).',
     )
     .setVersion('1.0')
     .addBearerAuth(
@@ -48,7 +48,7 @@ async function bootstrap() {
   const port = process.env.PORT ? Number(process.env.PORT) : 4000;
   await app.listen(port);
   // eslint-disable-next-line no-console
-  console.log(`Hai San Ba Chai API listening on http://localhost:${port}/api`);
+  console.log(`Hai San Nha Gau API listening on http://localhost:${port}/api`);
   // eslint-disable-next-line no-console
   console.log(`Swagger docs available at http://localhost:${port}/api/docs`);
 }

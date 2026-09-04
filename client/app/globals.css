@@ -22,6 +22,16 @@
   --color-coral-800: #982117;
   --color-coral-900: #7e2018;
   --color-amber-warn: #f59e0b;
+  --color-honey-50: #fff8ec;
+  --color-honey-100: #ffedc7;
+  --color-honey-200: #ffd98a;
+  --color-honey-300: #ffbe4d;
+  --color-honey-400: #fda521;
+  --color-honey-500: #f68a08;
+  --color-honey-600: #d96a04;
+  --color-honey-700: #b34e08;
+  --color-honey-800: #913f0d;
+  --color-honey-900: #77350f;
 
   --background: #f8fafc;
   --foreground: #172230;
@@ -50,6 +60,16 @@
   --color-coral-700: var(--color-coral-700);
   --color-coral-800: var(--color-coral-800);
   --color-coral-900: var(--color-coral-900);
+  --color-honey-50: var(--color-honey-50);
+  --color-honey-100: var(--color-honey-100);
+  --color-honey-200: var(--color-honey-200);
+  --color-honey-300: var(--color-honey-300);
+  --color-honey-400: var(--color-honey-400);
+  --color-honey-500: var(--color-honey-500);
+  --color-honey-600: var(--color-honey-600);
+  --color-honey-700: var(--color-honey-700);
+  --color-honey-800: var(--color-honey-800);
+  --color-honey-900: var(--color-honey-900);
   --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
